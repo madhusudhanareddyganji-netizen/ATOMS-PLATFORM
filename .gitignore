@@ -69,6 +69,8 @@ web_modules/
 .env
 .env.*
 !.env.example
+!.env.template
+!.env.*.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -155,3 +157,91 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Operating system artifacts
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Personal npm configuration & credentials
+.npmrc
+.npmrc.*
+!.npmrc.example
+credentials.json
+*.credentials.json
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk-*.json
+secrets/
+.secrets/
+*.secret
+*.secrets.*
+
+# Private keys, certificates & SSH keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+.ssh/
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*_rsa
+*_ed25519
+
+# Additional pnpm, build & test-generated artifacts
+pnpm-debug.log*
+.pnpm/
+.pnpm-cache/
+.corepack/
+.swc/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.vitest/
+*.junit.xml
+
+# Local databases, WAL/SHM files, dumps & backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.dump
+*.dump.sql
+*.bak
+*.bak.sql
+*.sql.gz
+dump.rdb
+backups/
+.backups/
+db-backups/
+
+# IDE, editor & local agent artifacts
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+.idea/
+*.iml
+.zed/
+*.swp
+*.swo
+*~
+.antigravity/
+.claude/
+.cursor/
+.aider*
+.agent-cache/
+tmp/
+*.tmp
+*.temp
