@@ -52,11 +52,24 @@
 | **ENV-003** | Personal `.npmrc` Isolation Preserved | Personal `/Users/mac/.npmrc` remains inaccessible (`EPERM`) to the agent inside the sandbox; this restriction must remain preserved. | `ATOMS-000.2`, `ATOMS-001` §3.N |
 | **ENV-004** | Repository Ignore Hardening & Checkpoint | Hardened `.gitignore` (OS artifacts, `.npmrc`/credentials, private/SSH keys, pnpm/test artifacts, local DB/WAL/SHM/dumps/backups, IDE/agent artifacts with `.vscode/*` + negations for shared files, preserving `.env.example`/`.env.template`/`.npmrc.example` and SQL migrations). Verified on 27 synthetic paths and committed at `88a51afc7e2357160a8ee74cd63238e38312125c`. | `ATOMS-000.3`, `ATOMS-000.3-FINAL`, `ATOMS-CP-001` |
 | **ENV-005** | Git Author & Branch Policy | Local branch `main`; Git identity configured with GitHub noreply email (`337321127+madhusudhanareddyganji-netizen@users.noreply.github.com`). | `ATOMS-000.3`, `ATOMS-CP-001` |
-| **ENV-006** | Permanent Governance Foundation (Accepted) | Product Owner accepted `AGENTS.md` (Sections A–X), `documentation/DECISION_LOG.md`, and `documentation/PROJECT_CHECKPOINT.md` via `ATOMS-CP-002`; approved for local checkpoint commit (not pushed to remote). | `ATOMS-001`, `ATOMS-001-FINAL`, `ATOMS-CP-002` |
+| **ENV-006** | Permanent Governance Foundation (Accepted) | Product Owner accepted `AGENTS.md` (Sections A–X), `documentation/DECISION_LOG.md`, and `documentation/PROJECT_CHECKPOINT.md` via `ATOMS-CP-002`; committed locally at `daf00fd4cf4a98430ae25a7a26b2f3d1e4e2373e` and verified synchronized with remote by Product Owner. | `ATOMS-001`, `ATOMS-001-FINAL`, `ATOMS-CP-002`, `ATOMS-002.0` |
 
 ---
 
-## 3. Proposed Technical Architecture (Unverified — Pending Compatibility Review)
+## 3. Document Organization & Specification Architecture Decisions
+
+> Distinct from Product Requirements (`PR-*` / `GOV-*`), these decisions govern how ATOMS specification documents and requirement identifiers are structured.
+
+| ID | Topic | Decision Summary | Status | Source / Reference |
+|---|---|---|---|---|
+| **DOC-001** | 15-Volume Product Specification Structure | Organize detailed product specifications into 15 numbered volumes (`01_PRODUCT_FOUNDATION.md` through `15_TECHNICAL_ACCEPTANCE.md`) under `documentation/product/`, governed centrally by `documentation/MASTER_PRD.md` and `documentation/BUSINESS_RULES.md`. All 15 volumes remain pending detailed authoring (`0 of 15 completed`). | **Accepted** *(foundation structure accepted via `ATOMS-CP-003`; detailed volumes pending)* | `ATOMS-002.0` §§5–6, `ATOMS-CP-003` |
+| **DOC-002** | Requirements Identification & Status Standard | Adopt stable prefixed identifiers (`REQ-<VOL>-<NNN>`, `BR-<DOMAIN>-<NNN>`, `APP-*`, `MOD-*`, `PAGE-*`, `SUBPAGE-*`, `FEAT-*`, `PERM-<DOMAIN>-<RESOURCE>-<ACTION>` mapped explicitly to runtime `domain.resource.action`, `SEC-*`, `INT-*`, `AC-*`), preserve existing `PR-*`/`GOV-*`/`ENV-*`/`ARCH-*`/`PEND-*` and historical conceptual IDs, enforce registry uniqueness, and separate specification approval from implementation status. | **Accepted** *(identifier & status conventions accepted via `ATOMS-CP-003`; detailed runtime permission vocabulary pending `PERMISSION_REGISTRY.md`)* | `ATOMS-002.0` §§7–8, `ATOMS-002.0-FINAL` §4, `ATOMS-CP-003` |
+| **DOC-003** | Central Foundational Business Rules Baseline | Establish `documentation/BUSINESS_RULES.md` with the 17-field rule schema and 12 foundational rules (`BR-FOUND-001`–`BR-FOUND-012`) distinguishing approved source principles and accepted foundational baseline from proposed/pending derived implementation details without inventing domain-specific rules or numerical thresholds. | **Accepted** *(12-rule baseline accepted at principle/baseline level via `ATOMS-CP-003`; derived implementation details remain proposed/pending)* | `ATOMS-002.0` §9, `ATOMS-002.0-FINAL` §§5–7, `ATOMS-CP-003` |
+| **DOC-004** | Specification Foundation Corrections (`ATOMS-002.0-FINAL` & `ATOMS-CP-003`) | Applied reviewer-requested clarifications (`ATOMS-002.0-FINAL`): extensible initial 13 industry coverage, commercial/licensing scope in Volumes 01 & 03, typed/validated effective-dated org relationships, approval non-bypass constraints, AI disablement record retention & cancellation rules, accounting-recognizable journal gating, Super Admin/support access boundaries, and `BR-FOUND-010`–`BR-FOUND-012`. Added two final checkpoint wording corrections (`ATOMS-CP-003`): `BR-FOUND-010` offline data authority/source-of-truth wording and `BR-FOUND-011` non-waivable security change-control & non-guaranteed OWASP/NIST target wording. | **Accepted** *(accepted via `ATOMS-CP-003`; detailed domain workflows remain pending)* | `ATOMS-002.0-FINAL` §§4–8, `ATOMS-CP-003` §§5–8 |
+
+---
+
+## 4. Proposed Technical Architecture (Unverified — Pending Compatibility Review)
 
 | ID | Proposal | Notes & Verification Gate | Source |
 |---|---|---|---|
@@ -65,11 +78,11 @@
 
 ---
 
-## 4. Pending Decisions
+## 5. Pending Decisions
 
 | ID | Topic | Status | Notes |
 |---|---|---|---|
-| **PEND-001** | Remaining Planned Documentation Suite | **Pending** | 15 planned documents (`MASTER_PRD.md` through `ACCEPTANCE_CRITERIA.md` listed in `AGENTS.md` §Q) are not yet created; next phase starts with `MASTER_PRD.md`. |
+| **PEND-001** | Remaining Planned Documentation & 15 Volumes | **Pending** | `documentation/MASTER_PRD.md` foundation accepted (`ATOMS-CP-003`); `documentation/BUSINESS_RULES.md` foundation accepted (`ATOMS-CP-003`). The 13 remaining planned cross-cutting documents (`PAGE_REGISTRY.md`, `FEATURE_REGISTRY.md`, `PERMISSION_REGISTRY.md`, `DESIGN_SYSTEM.md`, `INDUSTRY_TEMPLATES.md`, `DATABASE_ARCHITECTURE.md`, `API_SPECIFICATION.md`, `SECURITY_ARCHITECTURE.md`, `AI_GOVERNANCE.md`, `OFFLINE_ARCHITECTURE.md`, `INTEGRATION_STANDARDS.md`, `DEVELOPMENT_ROADMAP.md`, `ACCEPTANCE_CRITERIA.md`) and all 15 detailed specification volumes under `documentation/product/` (`0 of 15 completed`) remain **pending**. |
 | **PEND-002** | Technology Version & OS Compatibility Verification | **Pending** | Must verify Next.js, NestJS, Prisma, React Native, desktop/offline runtime, and native addon compatibility against Node.js `v24.21.0` and macOS `12.7.6` Intel before installing dependencies. |
 | **PEND-003** | Dependency Installation & Sandbox Store Strategy | **Pending** | No packages installed yet; workspace-local/sandbox-compatible `pnpm` store and registry workflow to be approved before workspace initialization (while keeping personal `.npmrc` inaccessible). |
 | **PEND-004** | Automated Secret Scanning Tooling | **Pending** | Selection and CI/pre-commit integration of automated secret scanning remains pending. |
@@ -79,6 +92,6 @@
 
 ---
 
-## 5. Superseded Decisions
+## 6. Superseded Decisions
 
 - None recorded to date.
