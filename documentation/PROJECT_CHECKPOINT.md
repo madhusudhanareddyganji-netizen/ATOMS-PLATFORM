@@ -168,3 +168,7 @@ Preserve 203 indexed requirements, 1076 pages/subpages, 1064 feature and permiss
 ## ATOMS-CP-006 — Design specification checkpoint
 
 ATOMS-004 documentation accepted: 18 component families, 21 industry templates, ESS-REF-01–06 and IND-REF-01–08. Preserve CP-005 identifiers and mandatory security constraints. Design tokens and manifests are specifications, not implemented or runtime-tested. CP004-OBL-01–04 remain open. Next: ATOMS-005 after verified synchronization. Commit and remote evidence are recorded in the execution report.
+
+## ATOMS-CP-007 — Universal architecture checkpoint
+
+ATOMS-005 documentation accepted: 24 logical database domains, 24 representative API domain groups, DB-REF-01–12 and API-REF-01–12. Separate identity and connector credential ownership; align caller-scoped idempotency and permanent financial source uniqueness. Preserve mandatory security and existing registry identifiers. Physical schemas, executable OpenAPI, complete semantic mappings and runtime tests remain pending. CP004-OBL-01–04 remain open. Next: ATOMS-006 security, AI and offline architecture after verified synchronization. Commit and remote evidence are recorded in the execution report.
