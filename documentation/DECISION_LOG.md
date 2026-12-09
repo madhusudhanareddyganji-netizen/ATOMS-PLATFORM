@@ -176,3 +176,7 @@ ATOMS-003.FINAL structural consolidation: 203 source groups indexed; 169 with fe
 ## ATOMS-CP-005 — Structural registry checkpoint authorization
 
 Preserve 203 indexed requirements, 1076 pages/subpages, 1064 feature and permission candidates each, 94 field candidates and 36 refinements. Structural baseline only; no runtime grants or semantic acceptance. CP004-OBL-01–04 remain open, including detailed action placement, field mapping, dependency validation and measurable acceptance benchmarks. Next: ATOMS-004 after verified synchronization. No application implementation authorized. Commit identity and synchronization evidence are recorded in the execution report.
+
+## ATOMS-CP-006 — Design specification checkpoint
+
+ATOMS-004 documentation accepted: 18 component families, 21 industry templates, ESS-REF-01–06 and IND-REF-01–08. Preserve CP-005 identifiers and mandatory security constraints. Design tokens and manifests are specifications, not implemented or runtime-tested. CP004-OBL-01–04 remain open. Next: ATOMS-005 after verified synchronization. Commit and remote evidence are recorded in the execution report.
