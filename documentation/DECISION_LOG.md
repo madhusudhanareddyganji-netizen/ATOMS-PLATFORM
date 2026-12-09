@@ -188,3 +188,7 @@ ATOMS-005 documentation accepted: 24 logical database domains, 24 representative
 ## ATOMS-CP-008 — Security, AI and offline architecture checkpoint
 
 ATOMS-006 documentation accepted: 48 architecture domains, 36 approved refinements and 48 proposed acceptance categories. Preserve mandatory security, optional AI, bounded offline grants, durable transaction evidence and shared authorization/domain contracts. Three historical wording clarifications approved. No runtime implementation or certification; CP004-OBL-01–04 remain open. Next: ATOMS-007 universal integration standards after verified synchronization. Commit and remote evidence are recorded in the execution report.
+
+## ATOMS-CP-009 — Universal Integration Standards checkpoint
+
+ATOMS-007 documentation accepted: 26 sections, 12 connector category profiles, 21 industry profiles, 16 manifest attributes, 12 approved refinements and category-specific acceptance scenarios. Preserve optional MAWRID and AI, scoped connector credentials, mandatory authorization, financial reconciliation and suspension fencing. Correct introductory section range to INT-01–26. Provider-specific manifests, certification, semantic mappings, numerical targets and runtime evidence remain pending. CP004-OBL-01–04 remain open. Next: ATOMS-008 development and acceptance roadmap; no application implementation yet.
