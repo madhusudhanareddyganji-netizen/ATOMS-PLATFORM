@@ -62,10 +62,12 @@
 
 | ID | Topic | Decision Summary | Status | Source / Reference |
 |---|---|---|---|---|
-| **DOC-001** | 15-Volume Product Specification Structure | Organize detailed product specifications into 15 numbered volumes (`01_PRODUCT_FOUNDATION.md` through `15_TECHNICAL_ACCEPTANCE.md`) under `documentation/product/`, governed centrally by `documentation/MASTER_PRD.md` and `documentation/BUSINESS_RULES.md`. All 15 volumes remain pending detailed authoring (`0 of 15 completed`). | **Accepted** *(foundation structure accepted via `ATOMS-CP-003`; detailed volumes pending)* | `ATOMS-002.0` §§5–6, `ATOMS-CP-003` |
+| **DOC-001** | 15-Volume Product Specification Structure | Maintain 15 numbered volumes governed by MASTER_PRD and BUSINESS_RULES. | **Accepted** at CP-003; progress tracked separately. | ATOMS-002.0; ATOMS-CP-003 |
 | **DOC-002** | Requirements Identification & Status Standard | Adopt stable prefixed identifiers (`REQ-<VOL>-<NNN>`, `BR-<DOMAIN>-<NNN>`, `APP-*`, `MOD-*`, `PAGE-*`, `SUBPAGE-*`, `FEAT-*`, `PERM-<DOMAIN>-<RESOURCE>-<ACTION>` mapped explicitly to runtime `domain.resource.action`, `SEC-*`, `INT-*`, `AC-*`), preserve existing `PR-*`/`GOV-*`/`ENV-*`/`ARCH-*`/`PEND-*` and historical conceptual IDs, enforce registry uniqueness, and separate specification approval from implementation status. | **Accepted** *(identifier & status conventions accepted via `ATOMS-CP-003`; detailed runtime permission vocabulary pending `PERMISSION_REGISTRY.md`)* | `ATOMS-002.0` §§7–8, `ATOMS-002.0-FINAL` §4, `ATOMS-CP-003` |
 | **DOC-003** | Central Foundational Business Rules Baseline | Establish `documentation/BUSINESS_RULES.md` with the 17-field rule schema and 12 foundational rules (`BR-FOUND-001`–`BR-FOUND-012`) distinguishing approved source principles and accepted foundational baseline from proposed/pending derived implementation details without inventing domain-specific rules or numerical thresholds. | **Accepted** *(12-rule baseline accepted at principle/baseline level via `ATOMS-CP-003`; derived implementation details remain proposed/pending)* | `ATOMS-002.0` §9, `ATOMS-002.0-FINAL` §§5–7, `ATOMS-CP-003` |
 | **DOC-004** | Specification Foundation Corrections (`ATOMS-002.0-FINAL` & `ATOMS-CP-003`) | Applied reviewer-requested clarifications (`ATOMS-002.0-FINAL`): extensible initial 13 industry coverage, commercial/licensing scope in Volumes 01 & 03, typed/validated effective-dated org relationships, approval non-bypass constraints, AI disablement record retention & cancellation rules, accounting-recognizable journal gating, Super Admin/support access boundaries, and `BR-FOUND-010`–`BR-FOUND-012`. Added two final checkpoint wording corrections (`ATOMS-CP-003`): `BR-FOUND-010` offline data authority/source-of-truth wording and `BR-FOUND-011` non-waivable security change-control & non-guaranteed OWASP/NIST target wording. | **Accepted** *(accepted via `ATOMS-CP-003`; detailed domain workflows remain pending)* | `ATOMS-002.0-FINAL` §§4–8, `ATOMS-CP-003` §§5–8 |
+| **DOC-005** | Volume 01 Specification | REQ-01-001–016 and AC-01-001–016; 14 open decision categories retained. | **Accepted at specification level** by Product Owner after ATOMS-002.1-FINAL; unresolved details remain proposed. | ATOMS-002.1-FINAL and explicit owner approval |
+| **DOC-006** | Proposed Application Packaging & 50-Module Logical Mapping | Documented the 12 planned application identities (`ATOMS Business` through `ATOMS Global`) as proposed product packaging sharing underlying services, and preserved all 50 logical Business Owner modules including Module 25 mapping historical MAWRID Integration to universal procurement + optional MAWRID. | **Proposed** *(derived packaging details pending explicit approval)* | `ATOMS-002.1` §§11–12 |
 
 ---
 
@@ -82,7 +84,7 @@
 
 | ID | Topic | Status | Notes |
 |---|---|---|---|
-| **PEND-001** | Remaining Planned Documentation & 15 Volumes | **Pending** | `documentation/MASTER_PRD.md` foundation accepted (`ATOMS-CP-003`); `documentation/BUSINESS_RULES.md` foundation accepted (`ATOMS-CP-003`). The 13 remaining planned cross-cutting documents (`PAGE_REGISTRY.md`, `FEATURE_REGISTRY.md`, `PERMISSION_REGISTRY.md`, `DESIGN_SYSTEM.md`, `INDUSTRY_TEMPLATES.md`, `DATABASE_ARCHITECTURE.md`, `API_SPECIFICATION.md`, `SECURITY_ARCHITECTURE.md`, `AI_GOVERNANCE.md`, `OFFLINE_ARCHITECTURE.md`, `INTEGRATION_STANDARDS.md`, `DEVELOPMENT_ROADMAP.md`, `ACCEPTANCE_CRITERIA.md`) and all 15 detailed specification volumes under `documentation/product/` (`0 of 15 completed`) remain **pending**. |
+| **PEND-001** | Remaining Planned Documentation & 15 Volumes | **Pending** | 15 authored and accepted at baseline; final audit review and 13 cross-cutting documents pending. |
 | **PEND-002** | Technology Version & OS Compatibility Verification | **Pending** | Must verify Next.js, NestJS, Prisma, React Native, desktop/offline runtime, and native addon compatibility against Node.js `v24.21.0` and macOS `12.7.6` Intel before installing dependencies. |
 | **PEND-003** | Dependency Installation & Sandbox Store Strategy | **Pending** | No packages installed yet; workspace-local/sandbox-compatible `pnpm` store and registry workflow to be approved before workspace initialization (while keeping personal `.npmrc` inaccessible). |
 | **PEND-004** | Automated Secret Scanning Tooling | **Pending** | Selection and CI/pre-commit integration of automated secret scanning remains pending. |
@@ -95,3 +97,50 @@
 ## 6. Superseded Decisions
 
 - None recorded to date.
+
+## ATOMS-002.2 — Current specification status
+
+Volume 01 accepted by Product Owner after ATOMS-002.1-FINAL review. Volumes 02 and 03 authored as proposed drafts pending review and acceptance. Current totals: **3 of 15 authored; 1 of 15 accepted**. Earlier status entries describe the prior checkpoint and are superseded for current progress only. CP-003 remains the last verified synchronized commit. No application implementation or security testing has started.
+
+## ATOMS-002.2-FINAL — Review corrections
+
+Volume 01 owner acceptance recorded consistently. Volumes 02–03 reviewed and corrected; pending Product Owner acceptance. Module-specific proposed authorities, migration recovery, owner provisioning, AI disablement and license lifecycle clarified. No application implementation or testing. CP-003 remains the last verified synchronized commit.
+
+## ATOMS-002.3 — Current status
+
+Owner explicitly accepted Volumes 02–03 at specification baseline level. Earlier progress entries are historical. 8 authored, 3 accepted, 106 requirement groups. Volumes 04–08 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.4 — Current status
+
+Owner explicitly accepted Volumes 04–08 including eight review clarifications. Earlier progress entries are historical. 10 authored, 8 accepted, 128 requirement groups. Volumes 09–10 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.5 — Current status
+
+Owner explicitly accepted Volumes 09–10 including eight review refinements. Earlier progress entries are historical. 12 authored, 10 accepted, 155 requirement groups. Volumes 11–12 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.6 — Prior refinement traceability
+
+The eight ATOMS-002.5 refinements comprise seven inline clarifications in REQ-09-002, REQ-09-011, REQ-10-001, REQ-10-002, REQ-10-003, REQ-10-008 and REQ-10-010, plus the 128-entry acceptance identifier crosswalk in MASTER_PRD.md. The eighth is a cross-cutting traceability correction, not a missing domain requirement.
+
+## ATOMS-002.6 — Current status
+
+Owner explicitly accepted Volumes 11–12 including eight review refinements. Earlier progress entries are historical. 14 authored, 12 accepted, 185 requirement groups. Volumes 13–14 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.7 — Current status
+
+Owner explicitly accepted Volumes 13–14 including eight review refinements. Earlier progress entries are historical. 15 authored, 14 accepted, 203 requirement groups. Volume 15 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.FINAL — Current status
+
+Owner explicitly accepted Volume 15 and eight final refinements. 15 authored, 15 accepted, 203 requirement groups. Final audit report review and governance category mapping remain pending; 13 cross-cutting documents pending. CP-003 remains last verified synchronized checkpoint. No implementation or security testing. Earlier progress entries are historical.
+
+## ATOMS-CP-004 — Product Owner checkpoint authorization
+
+All 15 volumes and 203 requirement groups accepted at specification baseline level. Preserve 50 historical module mappings, 128 acceptance aliases and 12 foundational business rules. Structural report reviewed; no implementation or security certification. The following obligations remain open and mandatory before affected implementation:
+
+- CP004-OBL-01: Map all 11 original governance testing categories to domain acceptance gates in ATOMS-008; explicit reviewed reasons for non-applicability.
+- CP004-OBL-02: Complete page, feature, field and permission traceability in ATOMS-003.
+- CP004-OBL-03: Validate semantic dependencies across ATOMS-003–008.
+- CP004-OBL-04: Define numerical performance targets and workload benchmarks in ATOMS-008.
+
+Next assignment: ATOMS-003 after verified CP-004 synchronization. CP-003 is the previously verified remote checkpoint; CP-004 commit identity and synchronization evidence are recorded externally in the execution report. No application coding, database changes or dependency installation authorized. Earlier entries are historical.

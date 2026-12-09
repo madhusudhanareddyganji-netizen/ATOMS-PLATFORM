@@ -14,9 +14,9 @@
 | **Specification Version** | `1.0 Draft` |
 | **Product Owner** | Madhu Sudhana Reddy |
 | **Architecture & Review** | ChatGPT |
-| **Implementation Agent** | Antigravity |
+| **Implementation Workflow** | ChatGPT-guided manual development in Antigravity IDE; AI agent optional |
 | **Foundation Status** | **Accepted** (`ATOMS-CP-003`) |
-| **Detailed Specification Status** | **In progress** (`0 of 15` detailed volumes completed) |
+| **Detailed Specification Status** | **Accepted at baseline** (`15 of 15` authored; `15 of 15` accepted; final audit review pending) |
 | **Application Implementation** | **Not started** |
 | **Technical & Security Verification** | **Pending** |
 | **Governance Baseline Checkpoint** | `daf00fd4cf4a98430ae25a7a26b2f3d1e4e2373e` |
@@ -100,34 +100,34 @@ The 13 industry verticals below are **initial coverage categories, not a maximum
 
 | Document | Role | Status |
 |---|---|---|
-| [AGENTS.md](file:///Users/mac/Desktop/ATOMS%20POS%20PROJECT/ATOMS-PLATFORM/AGENTS.md) | Permanent Development Constitution (Sections A–X) | Accepted (`ATOMS-CP-002`) |
-| [DECISION_LOG.md](file:///Users/mac/Desktop/ATOMS%20POS%20PROJECT/ATOMS-PLATFORM/documentation/DECISION_LOG.md) | Authoritative Product, Environment, Organization & Architecture Decisions | Active |
-| [PROJECT_CHECKPOINT.md](file:///Users/mac/Desktop/ATOMS%20POS%20PROJECT/ATOMS-PLATFORM/documentation/PROJECT_CHECKPOINT.md) | Verified Repository, Runtime & Phase State | Active |
-| [BUSINESS_RULES.md](file:///Users/mac/Desktop/ATOMS%20POS%20PROJECT/ATOMS-PLATFORM/documentation/BUSINESS_RULES.md) | Central Foundational Business Rules Registry | `1.0 Draft` — Foundational Baseline Accepted (`ATOMS-CP-003`) |
+| [AGENTS.md](../AGENTS.md) | Permanent Development Constitution (Sections A–X) | Accepted (`ATOMS-CP-002`) |
+| [DECISION_LOG.md](DECISION_LOG.md) | Authoritative Product, Environment, Organization & Architecture Decisions | Active |
+| [PROJECT_CHECKPOINT.md](PROJECT_CHECKPOINT.md) | Verified Repository, Runtime & Phase State | Active |
+| [BUSINESS_RULES.md](BUSINESS_RULES.md) | Central Foundational Business Rules Registry | `1.0 Draft` — Foundational Baseline Accepted (`ATOMS-CP-003`) |
 
 ---
 
 ## 5. Specification Volume Registry
 
-Detailed product requirements will be authored across 15 structured volumes under `documentation/product/`. **All 15 volumes are currently pending detailed specification (`0 of 15 completed`) and have not been created.**
+Detailed product requirements are organized across 15 volumes. **Detailed volumes authored: `15 of 15`; Detailed volumes accepted: `15 of 15`.**
 
 | Volume # | Planned File Path | Scope Summary | Specification Status |
 |---|---|---|---|
-| 01 | `documentation/product/01_PRODUCT_FOUNDATION.md` | Product core, universal domain model, flexible org hierarchy, multi-entity foundation, commercial architecture & licensing models | Pending Detailed Specification |
-| 02 | `documentation/product/02_LAUNCH_STUDIO.md` | Public website, industry demos, trials, onboarding questionnaires, data migration | Pending Detailed Specification |
-| 03 | `documentation/product/03_SUPER_ADMIN.md` | Super Admin panel, tenant management, subscription/perpetual/enterprise plans, entitlements, optional AI service controls | Pending Detailed Specification |
-| 04 | `documentation/product/04_SALES_OPERATIONS.md` | Sales, orders, billing, payments, pricing, discounts, returns, invoicing | Pending Detailed Specification |
-| 05 | `documentation/product/05_SUPPLY_CHAIN.md` | Inventory, purchasing, warehouses, suppliers, transfers, production/BOM | Pending Detailed Specification |
-| 06 | `documentation/product/06_CUSTOMER_GROWTH.md` | Customers, loyalty, promotions, CRM, digital channels, customer-facing flows | Pending Detailed Specification |
-| 07 | `documentation/product/07_WORKFORCE_FINANCE.md` | Workforce management, shifts, payroll inputs, double-entry accounting, reconciliation | Pending Detailed Specification |
-| 08 | `documentation/product/08_BUSINESS_ADMINISTRATION.md` | Business Owner panel, org setup, custom roles, policies, multi-entity settings | Pending Detailed Specification |
-| 09 | `documentation/product/09_MANAGER_PLATFORM.md` | Manager panel, operational approvals, shift oversight, exception handling | Pending Detailed Specification |
-| 10 | `documentation/product/10_EMPLOYEE_PLATFORM.md` | Employee/User panel, task execution, self-service, role-scoped operations | Pending Detailed Specification |
-| 11 | `documentation/product/11_UNIVERSAL_POS.md` | Universal POS, waiter, KDS, kiosk, delivery, offline-capable terminal workflows | Pending Detailed Specification |
-| 12 | `documentation/product/12_INDUSTRY_STUDIO.md` | Configurable industry extensions across all 13+ industry verticals | Pending Detailed Specification |
-| 13 | `documentation/product/13_SPACE_DESIGNER.md` | 2D/3D Space Designer, floors, resources, split views, cross-industry spaces | Pending Detailed Specification |
-| 14 | `documentation/product/14_SECURITY_ACCESS_AI.md` | Deny-by-default RBAC/ABAC, security controls, audit, optional AI governance | Pending Detailed Specification |
-| 15 | `documentation/product/15_TECHNICAL_ACCEPTANCE.md` | Technical architecture alignment, integration standards, 11-category acceptance gates | Pending Detailed Specification |
+| 01 | [01_PRODUCT_FOUNDATION.md](product/01_PRODUCT_FOUNDATION.md) | Product core, universal domain model, flexible org hierarchy, multi-entity foundation, commercial architecture & licensing models (`REQ-01-001`–`REQ-01-016`) | Accepted at specification baseline level |
+| 02 | [02_LAUNCH_STUDIO.md](product/02_LAUNCH_STUDIO.md) | Public website, industry demos, trials, onboarding questionnaires, data migration | Accepted at specification baseline level |
+| 03 | [03_SUPER_ADMIN.md](product/03_SUPER_ADMIN.md) | Super Admin panel, tenant management, subscription/perpetual/enterprise plans, entitlements, optional AI service controls | Accepted at specification baseline level |
+| 04 | [04_SALES_OPERATIONS.md](product/04_SALES_OPERATIONS.md) | Sales, orders, billing, payments, pricing, discounts, returns, invoicing | Accepted at specification baseline level |
+| 05 | [05_SUPPLY_CHAIN.md](product/05_SUPPLY_CHAIN.md) | Inventory, purchasing, warehouses, suppliers, transfers, production/BOM | Accepted at specification baseline level |
+| 06 | [06_CUSTOMER_GROWTH.md](product/06_CUSTOMER_GROWTH.md) | Customers, loyalty, promotions, CRM, digital channels, customer-facing flows | Accepted at specification baseline level |
+| 07 | [07_WORKFORCE_FINANCE.md](product/07_WORKFORCE_FINANCE.md) | Workforce management, shifts, payroll inputs, double-entry accounting, reconciliation | Accepted at specification baseline level |
+| 08 | [08_BUSINESS_ADMINISTRATION.md](product/08_BUSINESS_ADMINISTRATION.md) | Business Owner panel, org setup, custom roles, policies, multi-entity settings | Accepted at specification baseline level |
+| 09 | [09_MANAGER_PLATFORM.md](product/09_MANAGER_PLATFORM.md) | Manager panel, operational approvals, shift oversight, exception handling | Accepted at specification baseline level |
+| 10 | [10_EMPLOYEE_PLATFORM.md](product/10_EMPLOYEE_PLATFORM.md) | Employee/User panel, task execution, self-service, role-scoped operations | Accepted at specification baseline level |
+| 11 | [11_UNIVERSAL_POS.md](product/11_UNIVERSAL_POS.md) | Universal POS, waiter, KDS, kiosk, delivery, offline-capable terminal workflows | Accepted at specification baseline level |
+| 12 | [12_INDUSTRY_STUDIO.md](product/12_INDUSTRY_STUDIO.md) | Configurable industry extensions across all 13+ industry verticals | Accepted at specification baseline level |
+| 13 | [13_SPACE_DESIGNER.md](product/13_SPACE_DESIGNER.md) | 2D/3D Space Designer, floors, resources, split views, cross-industry spaces | Accepted at specification baseline level |
+| 14 | [14_SECURITY_ACCESS_AI.md](product/14_SECURITY_ACCESS_AI.md) | Deny-by-default RBAC/ABAC, security controls, audit, optional AI governance | Accepted at specification baseline level |
+| 15 | [15_TECHNICAL_ACCEPTANCE.md](product/15_TECHNICAL_ACCEPTANCE.md) | Technical architecture alignment, integration standards, 11-category acceptance gates | Accepted at specification baseline level |
 
 ---
 
@@ -193,7 +193,7 @@ In addition to the 15 specification volumes in Section 5, the following cross-cu
 
 ### 8.2 Open Specification & Verification Gaps
 
-1. All 15 product specification volumes (`01_PRODUCT_FOUNDATION.md` through `15_TECHNICAL_ACCEPTANCE.md`) remain pending authoring (`0 of 15 completed`).
+1. Volumes 01–15 accepted at baseline level; final consistency audit review pending.
 2. Proposed technology stack (`ARCH-002`) compatibility with Node.js `v24.21.0` and macOS `12.7.6` (`x86_64`) remains unverified (`PEND-002`).
 3. Dependency installation, sandbox `pnpm` store strategy, automated secret scanning, shared `.npmrc` policy, desktop/offline persistence selection, and production security testing remain pending (`PEND-003`–`PEND-007`).
 
@@ -214,4 +214,242 @@ In addition to the 15 specification volumes in Section 5, the following cross-cu
 |---|---|---|---|
 | `1.0 Draft` | `ATOMS-002.0` | Established Master PRD foundation, 15-volume registry, identifier standards, and status model. | Verified repository state; specification review identified required corrections |
 | `1.0 Draft` | `ATOMS-002.0-FINAL` | Applied review corrections: `PERM-*` vs `domain.resource.action` mapping, historical ID preservation, approval/implementation separation, commercial scope in Volumes 01 & 03, and extensible industry coverage. | Reviewed & accepted at foundation level in `ATOMS-CP-003` |
-| `1.0 Draft` | `ATOMS-CP-003` | Recorded specification foundation and identifier conventions as **Accepted**; retained `1.0 Draft` version with detailed volumes (`0 of 15`), implementation (`Not started`), and technical/security verification (`Pending`) tracked separately. | Local recovery checkpoint authorized |
+| `1.0 Draft` | `ATOMS-CP-003` | Recorded specification foundation and identifier conventions as **Accepted**; retained `1.0 Draft` version with detailed volumes (`0 of 15`), implementation (`Not started`), and technical/security verification (`Pending`) tracked separately. | Accepted baseline (`3c49eb961c074f300da6c9a19a882c955c2c30c5`) |
+| `1.0 Draft` | `ATOMS-002.1` | Authored Volume 01 (`documentation/product/01_PRODUCT_FOUNDATION.md`, `REQ-01-001`–`REQ-01-016`); updated registry (`1 of 15` authored, `0 of 15` accepted). | Pending independent review & Product Owner acceptance |
+
+## ATOMS-002.2 — Current specification status
+
+Volume 01 accepted by Product Owner after ATOMS-002.1-FINAL review. Volumes 02 and 03 authored as proposed drafts pending review and acceptance. Current totals: **3 of 15 authored; 1 of 15 accepted**. Earlier status entries describe the prior checkpoint and are superseded for current progress only. CP-003 remains the last verified synchronized commit. No application implementation or security testing has started.
+
+## ATOMS-002.2-FINAL — Review corrections
+
+Volume 01 owner acceptance recorded consistently. Volumes 02–03 reviewed and corrected; pending Product Owner acceptance. Module-specific proposed authorities, migration recovery, owner provisioning, AI disablement and license lifecycle clarified. No application implementation or testing. CP-003 remains the last verified synchronized commit.
+
+## ATOMS-002.3 — Current status
+
+Owner explicitly accepted Volumes 02–03 at specification baseline level. Earlier progress entries are historical. 8 authored, 3 accepted, 106 requirement groups. Volumes 04–08 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## Business Owner historical module mapping
+
+| Module | Name | Requirement |
+|---|---|---|
+| 01 | Executive Dashboard | REQ-08-001 |
+| 02 | AI Business Intelligence | REQ-08-002 |
+| 03 | Business Health Center | REQ-08-003 |
+| 04 | Advanced Analytics | REQ-08-004 |
+| 05 | Reports Center | REQ-08-005 |
+| 06 | Goals & Targets | REQ-08-006 |
+| 07 | POS & Checkout | REQ-04-001 |
+| 08 | Sales Management | REQ-04-002 |
+| 09 | Order Management | REQ-04-003 |
+| 10 | Menu & Product Management | REQ-04-004 |
+| 11 | Table & Reservation Management | REQ-04-005 |
+| 12 | Kitchen Display System | REQ-04-006 |
+| 13 | Online Ordering | REQ-04-007 |
+| 14 | Delivery & Dispatch | REQ-04-008 |
+| 15 | Returns & Refunds | REQ-04-009 |
+| 16 | Self-Service Kiosk | REQ-04-010 |
+| 17 | Inventory Management | REQ-05-001 |
+| 18 | Warehouse Management | REQ-05-002 |
+| 19 | Purchasing & Procurement | REQ-05-003 |
+| 20 | Supplier Management | REQ-05-004 |
+| 21 | Recipe & Cost Management | REQ-05-005 |
+| 22 | Production & Manufacturing | REQ-05-006 |
+| 23 | Stock Transfers | REQ-05-007 |
+| 24 | Waste & Expiry Management | REQ-05-008 |
+| 25 | External Procurement & Supplier Integrations | REQ-05-009 |
+| 26 | Customer Relationship Management | REQ-06-001 |
+| 27 | Loyalty & Rewards | REQ-06-002 |
+| 28 | Marketing Campaigns | REQ-06-003 |
+| 29 | Promotions & Discounts | REQ-06-004 |
+| 30 | Gift Cards & Store Credit | REQ-06-005 |
+| 31 | Customer Feedback | REQ-06-006 |
+| 32 | Employee Management | REQ-07-001 |
+| 33 | Attendance & Timekeeping | REQ-07-002 |
+| 34 | Shift Scheduling | REQ-07-003 |
+| 35 | Leave Management | REQ-07-004 |
+| 36 | Payroll | REQ-07-005 |
+| 37 | Performance & Training | REQ-07-006 |
+| 38 | Accounting | REQ-07-007 |
+| 39 | Accounts Payable & Receivable | REQ-07-008 |
+| 40 | Expenses & Petty Cash | REQ-07-009 |
+| 41 | Budgeting & Cash Flow | REQ-07-010 |
+| 42 | Assets & Depreciation | REQ-07-011 |
+| 43 | Tax & Financial Compliance | REQ-07-012 |
+| 44 | Organization & Branches | REQ-08-007 |
+| 45 | Devices & Applications | REQ-08-008 |
+| 46 | Tasks & Approval Workflows | REQ-08-009 |
+| 47 | Access Studio | REQ-08-010 |
+| 48 | Integrations & Automation | REQ-08-011 |
+| 49 | Security & Audit Center | REQ-08-012 |
+| 50 | Business Settings | REQ-08-013 |
+
+## ATOMS-002.4 — Current status
+
+Owner explicitly accepted Volumes 04–08 including eight review clarifications. Earlier progress entries are historical. 10 authored, 8 accepted, 128 requirement groups. Volumes 09–10 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## Acceptance identifier crosswalk — ATOMS-002.5
+
+Legacy IDs remain unchanged; canonical aliases reference the same criterion, not additional tests.
+
+| Legacy | Canonical |
+|---|---|
+| AC-01-001 | AC-REQ-01-001-001 |
+| AC-01-002 | AC-REQ-01-002-001 |
+| AC-01-003 | AC-REQ-01-003-001 |
+| AC-01-004 | AC-REQ-01-004-001 |
+| AC-01-005 | AC-REQ-01-005-001 |
+| AC-01-006 | AC-REQ-01-006-001 |
+| AC-01-007 | AC-REQ-01-007-001 |
+| AC-01-008 | AC-REQ-01-008-001 |
+| AC-01-009 | AC-REQ-01-009-001 |
+| AC-01-010 | AC-REQ-01-010-001 |
+| AC-01-011 | AC-REQ-01-011-001 |
+| AC-01-012 | AC-REQ-01-012-001 |
+| AC-01-013 | AC-REQ-01-013-001 |
+| AC-01-014 | AC-REQ-01-014-001 |
+| AC-01-015 | AC-REQ-01-015-001 |
+| AC-01-016 | AC-REQ-01-016-001 |
+| AC-02-001 | AC-REQ-02-001-001 |
+| AC-02-002 | AC-REQ-02-002-001 |
+| AC-02-003 | AC-REQ-02-003-001 |
+| AC-02-004 | AC-REQ-02-004-001 |
+| AC-02-005 | AC-REQ-02-005-001 |
+| AC-02-006 | AC-REQ-02-006-001 |
+| AC-02-007 | AC-REQ-02-007-001 |
+| AC-02-008 | AC-REQ-02-008-001 |
+| AC-02-009 | AC-REQ-02-009-001 |
+| AC-02-010 | AC-REQ-02-010-001 |
+| AC-03-001 | AC-REQ-03-001-001 |
+| AC-03-002 | AC-REQ-03-002-001 |
+| AC-03-003 | AC-REQ-03-003-001 |
+| AC-03-004 | AC-REQ-03-004-001 |
+| AC-03-005 | AC-REQ-03-005-001 |
+| AC-03-006 | AC-REQ-03-006-001 |
+| AC-03-007 | AC-REQ-03-007-001 |
+| AC-03-008 | AC-REQ-03-008-001 |
+| AC-03-009 | AC-REQ-03-009-001 |
+| AC-03-010 | AC-REQ-03-010-001 |
+| AC-03-011 | AC-REQ-03-011-001 |
+| AC-03-012 | AC-REQ-03-012-001 |
+| AC-03-013 | AC-REQ-03-013-001 |
+| AC-03-014 | AC-REQ-03-014-001 |
+| AC-03-015 | AC-REQ-03-015-001 |
+| AC-03-016 | AC-REQ-03-016-001 |
+| AC-03-017 | AC-REQ-03-017-001 |
+| AC-03-018 | AC-REQ-03-018-001 |
+| AC-03-019 | AC-REQ-03-019-001 |
+| AC-03-020 | AC-REQ-03-020-001 |
+| AC-03-021 | AC-REQ-03-021-001 |
+| AC-03-022 | AC-REQ-03-022-001 |
+| AC-03-023 | AC-REQ-03-023-001 |
+| AC-03-024 | AC-REQ-03-024-001 |
+| AC-03-025 | AC-REQ-03-025-001 |
+| AC-03-026 | AC-REQ-03-026-001 |
+| AC-03-027 | AC-REQ-03-027-001 |
+| AC-03-028 | AC-REQ-03-028-001 |
+| AC-03-029 | AC-REQ-03-029-001 |
+| AC-03-030 | AC-REQ-03-030-001 |
+| AC-04-001 | AC-REQ-04-001-001 |
+| AC-04-002 | AC-REQ-04-002-001 |
+| AC-04-003 | AC-REQ-04-003-001 |
+| AC-04-004 | AC-REQ-04-004-001 |
+| AC-04-005 | AC-REQ-04-005-001 |
+| AC-04-006 | AC-REQ-04-006-001 |
+| AC-04-007 | AC-REQ-04-007-001 |
+| AC-04-008 | AC-REQ-04-008-001 |
+| AC-04-009 | AC-REQ-04-009-001 |
+| AC-04-010 | AC-REQ-04-010-001 |
+| AC-05-001 | AC-REQ-05-001-001 |
+| AC-05-002 | AC-REQ-05-002-001 |
+| AC-05-003 | AC-REQ-05-003-001 |
+| AC-05-004 | AC-REQ-05-004-001 |
+| AC-05-005 | AC-REQ-05-005-001 |
+| AC-05-006 | AC-REQ-05-006-001 |
+| AC-05-007 | AC-REQ-05-007-001 |
+| AC-05-008 | AC-REQ-05-008-001 |
+| AC-05-009 | AC-REQ-05-009-001 |
+| AC-06-001 | AC-REQ-06-001-001 |
+| AC-06-002 | AC-REQ-06-002-001 |
+| AC-06-003 | AC-REQ-06-003-001 |
+| AC-06-004 | AC-REQ-06-004-001 |
+| AC-06-005 | AC-REQ-06-005-001 |
+| AC-06-006 | AC-REQ-06-006-001 |
+| AC-07-001 | AC-REQ-07-001-001 |
+| AC-07-002 | AC-REQ-07-002-001 |
+| AC-07-003 | AC-REQ-07-003-001 |
+| AC-07-004 | AC-REQ-07-004-001 |
+| AC-07-005 | AC-REQ-07-005-001 |
+| AC-07-006 | AC-REQ-07-006-001 |
+| AC-07-007 | AC-REQ-07-007-001 |
+| AC-07-008 | AC-REQ-07-008-001 |
+| AC-07-009 | AC-REQ-07-009-001 |
+| AC-07-010 | AC-REQ-07-010-001 |
+| AC-07-011 | AC-REQ-07-011-001 |
+| AC-07-012 | AC-REQ-07-012-001 |
+| AC-08-001 | AC-REQ-08-001-001 |
+| AC-08-002 | AC-REQ-08-002-001 |
+| AC-08-003 | AC-REQ-08-003-001 |
+| AC-08-004 | AC-REQ-08-004-001 |
+| AC-08-005 | AC-REQ-08-005-001 |
+| AC-08-006 | AC-REQ-08-006-001 |
+| AC-08-007 | AC-REQ-08-007-001 |
+| AC-08-008 | AC-REQ-08-008-001 |
+| AC-08-009 | AC-REQ-08-009-001 |
+| AC-08-010 | AC-REQ-08-010-001 |
+| AC-08-011 | AC-REQ-08-011-001 |
+| AC-08-012 | AC-REQ-08-012-001 |
+| AC-08-013 | AC-REQ-08-013-001 |
+| AC-09-001 | AC-REQ-09-001-001 |
+| AC-09-002 | AC-REQ-09-002-001 |
+| AC-09-003 | AC-REQ-09-003-001 |
+| AC-09-004 | AC-REQ-09-004-001 |
+| AC-09-005 | AC-REQ-09-005-001 |
+| AC-09-006 | AC-REQ-09-006-001 |
+| AC-09-007 | AC-REQ-09-007-001 |
+| AC-09-008 | AC-REQ-09-008-001 |
+| AC-09-009 | AC-REQ-09-009-001 |
+| AC-09-010 | AC-REQ-09-010-001 |
+| AC-09-011 | AC-REQ-09-011-001 |
+| AC-09-012 | AC-REQ-09-012-001 |
+| AC-10-001 | AC-REQ-10-001-001 |
+| AC-10-002 | AC-REQ-10-002-001 |
+| AC-10-003 | AC-REQ-10-003-001 |
+| AC-10-004 | AC-REQ-10-004-001 |
+| AC-10-005 | AC-REQ-10-005-001 |
+| AC-10-006 | AC-REQ-10-006-001 |
+| AC-10-007 | AC-REQ-10-007-001 |
+| AC-10-008 | AC-REQ-10-008-001 |
+| AC-10-009 | AC-REQ-10-009-001 |
+| AC-10-010 | AC-REQ-10-010-001 |
+
+## ATOMS-002.5 — Current status
+
+Owner explicitly accepted Volumes 09–10 including eight review refinements. Earlier progress entries are historical. 12 authored, 10 accepted, 155 requirement groups. Volumes 11–12 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.6 — Prior refinement traceability
+
+The eight ATOMS-002.5 refinements comprise seven inline clarifications in REQ-09-002, REQ-09-011, REQ-10-001, REQ-10-002, REQ-10-003, REQ-10-008 and REQ-10-010, plus the 128-entry acceptance identifier crosswalk in MASTER_PRD.md. The eighth is a cross-cutting traceability correction, not a missing domain requirement.
+
+## ATOMS-002.6 — Current status
+
+Owner explicitly accepted Volumes 11–12 including eight review refinements. Earlier progress entries are historical. 14 authored, 12 accepted, 185 requirement groups. Volumes 13–14 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.7 — Current status
+
+Owner explicitly accepted Volumes 13–14 including eight review refinements. Earlier progress entries are historical. 15 authored, 14 accepted, 203 requirement groups. Volume 15 proposed. CP-003 remains last verified synchronized checkpoint. No implementation or security testing.
+
+## ATOMS-002.FINAL — Current status
+
+Owner explicitly accepted Volume 15 and eight final refinements. 15 authored, 15 accepted, 203 requirement groups. Final audit report review and governance category mapping remain pending; 13 cross-cutting documents pending. CP-003 remains last verified synchronized checkpoint. No implementation or security testing. Earlier progress entries are historical.
+
+## ATOMS-CP-004 — Product Owner checkpoint authorization
+
+All 15 volumes and 203 requirement groups accepted at specification baseline level. Preserve 50 historical module mappings, 128 acceptance aliases and 12 foundational business rules. Structural report reviewed; no implementation or security certification. The following obligations remain open and mandatory before affected implementation:
+
+- CP004-OBL-01: Map all 11 original governance testing categories to domain acceptance gates in ATOMS-008; explicit reviewed reasons for non-applicability.
+- CP004-OBL-02: Complete page, feature, field and permission traceability in ATOMS-003.
+- CP004-OBL-03: Validate semantic dependencies across ATOMS-003–008.
+- CP004-OBL-04: Define numerical performance targets and workload benchmarks in ATOMS-008.
+
+Next assignment: ATOMS-003 after verified CP-004 synchronization. CP-003 is the previously verified remote checkpoint; CP-004 commit identity and synchronization evidence are recorded externally in the execution report. No application coding, database changes or dependency installation authorized. Earlier entries are historical.
