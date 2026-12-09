@@ -144,3 +144,35 @@ All 15 volumes and 203 requirement groups accepted at specification baseline lev
 - CP004-OBL-04: Define numerical performance targets and workload benchmarks in ATOMS-008.
 
 Next assignment: ATOMS-003 after verified CP-004 synchronization. CP-003 is the previously verified remote checkpoint; CP-004 commit identity and synchronization evidence are recorded externally in the execution report. No application coding, database changes or dependency installation authorized. Earlier entries are historical.
+
+## ATOMS-003.1 — Registry foundation
+
+Proposed eight registry documents: standards, application, module, page/subpage, feature, permission, sensitive field and traceability. 17 application/panel entries, 50 historical module mappings, 203 indexed requirements; detailed records pending ATOMS-003.2–FINAL. CP004-OBL-01–04 remain open. No implementation, staging, commit or push.
+
+## ATOMS-003.2 — Proposed registries
+
+Owner accepted ATOMS-003.1 foundation and six refinements. ATOMS-003.2 proposes 40 module groups, 231 page/subpage records, 221 source authority features, 221 permission candidates and 20 field candidates. Exact action placement, field permission links, shared permission deduplication, historical individual aliases and semantic contracts pending. CP004-OBL-01–04 remain open. No implementation, staging, commit or push.
+
+## ATOMS-003.3 — Proposed registries
+
+Owner accepted ATOMS-003.2 baseline and REG-REF-07–12. ATOMS-003.3 proposes 50 module groups, 350 page/subpage records, 356 source authority features, 356 permission candidates and 14 field candidates. Exact action placement, field permission links, shared permission deduplication, historical individual aliases and semantic contracts pending. CP004-OBL-01–04 remain open. No implementation, staging, commit or push.
+
+## ATOMS-003.4 — Proposed registries
+
+Owner accepted ATOMS-003.3 baseline and REG-REF-13–18. ATOMS-003.4 proposes 22 groups, 127 page/subpage records, 154 feature candidates, 154 permission candidates and 26 field candidates. Exact placement, shared action equivalence, field links, individual historical aliases and semantic contracts remain pending. CP004-OBL-01–04 open. No implementation, staging, commit or push.
+
+## ATOMS-003.5 — Proposed registries
+
+Owner accepted ATOMS-003.4 baseline and REG-REF-19–24. ATOMS-003.5 proposes 27 groups, 184 page/subpage records, 184 feature candidates, 184 permission candidates and 16 field candidates; 84 label-match reconciliation rows. Exact placement, canonical action equivalence, field links, individual aliases and semantic contracts remain pending. CP004-OBL-01–04 open. No implementation, staging, commit or push.
+
+## ATOMS-003.6 — Proposed registries
+
+Owner accepted ATOMS-003.5 baseline and REG-REF-25–30. ATOMS-003.6 proposes 30 groups, 184 page/subpage records, 149 feature candidates, 149 permission candidates and 18 field candidates; 48 label-match reconciliation rows. Exact placement, canonical action equivalence, field links, individual aliases and semantic contracts remain pending. CP004-OBL-01–04 open. No implementation, staging, commit or push.
+
+## ATOMS-003.FINAL — Structural consolidation
+
+ATOMS-003.FINAL structural consolidation: 203 source groups indexed; 169 with feature candidates; 34 governance-only mappings; 1076 pages/subpages; 1064 features; 1064 permissions; 94 fields; 712 incorrect BO scope descriptions corrected. REG-REF-31–36 recorded. Semantic acceptance and CP004 obligations remain open. No implementation, staging, commit or push.
+
+## ATOMS-CP-005 — Structural registry checkpoint authorization
+
+Preserve 203 indexed requirements, 1076 pages/subpages, 1064 feature and permission candidates each, 94 field candidates and 36 refinements. Structural baseline only; no runtime grants or semantic acceptance. CP004-OBL-01–04 remain open, including detailed action placement, field mapping, dependency validation and measurable acceptance benchmarks. Next: ATOMS-004 after verified synchronization. No application implementation authorized. Commit identity and synchronization evidence are recorded in the execution report.
