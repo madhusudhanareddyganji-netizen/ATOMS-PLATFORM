@@ -1,0 +1,88 @@
+# ATOMS Universal Security Architecture
+
+Status: approved scope, proposed technical controls for review; no runtime implementation or security certification. Anchors: Volume 14, foundational security rules, CP-005 registries, CP-006 design and CP-007 DB/API contracts. SEC-01–16 are document section labels, not replacements for canonical security or permission identifiers. Mandatory controls apply to every plan, industry and deployment; no ordinary administrator may waive them.
+
+## SEC-01 — Threat modeling and trust boundaries
+
+Maintain versioned asset inventory, data flows, trust boundaries, abuse cases and control owners for each release. Separate public, platform, tenant, employee, customer, device, connector, worker and AI identities. Treat browsers, local devices, imports, external responses and AI output as untrusted. Model cross-tenant access, account takeover, malicious insiders, payment replay, stolen devices, ransomware, supply-chain compromise and service exhaustion. Record likelihood, impact, mitigation, residual risk and evidence; unresolved critical risks block release. Reassess on new integration, industry, jurisdiction or architecture change. Security is defense in depth, not a guarantee against hacking.
+
+## SEC-02 — Identity and authentication
+
+Use distinct principal types and verified enrollment; no shared administrator accounts. Require phishing-resistant MFA for platform privileged users where supported, MFA for tenant privileged users and step-up for sensitive actions. Prefer passkeys/WebAuthn with reviewed recovery alternatives. Passwords use salted adaptive hashing (Argon2id candidate, calibrated parameters), breached-password screening and rate limits; never reversible storage. Generic login/recovery responses and comparable processing prevent enumeration. Recovery tokens single-use, hashed, short-lived; verified recovery cannot silently bypass MFA. Notify account owner of sensitive identity changes; revoke affected sessions. Employee PIN unlock is device-bound, rate-limited and not equivalent to remote authentication or privileged approval. Verify regulated professional qualifications independently of identity and role. Service identities have separate lifecycle and narrow audience/scope.
+
+## SEC-03 — Session and token protection
+
+Use secure HttpOnly cookies with explicit SameSite policy, CSRF tokens and origin checks for browser mutations; exact CORS origins. Native clients use OS protected storage and short-lived audience-bound tokens; never store long-lived secrets in browser local storage. Validate issuer, audience, algorithm, expiry and key identity; reject unexpected token types. Rotate refresh tokens atomically, detect reuse and revoke affected token family; handle concurrent refresh safely. Server verifies current account, membership, device and policy state; unavailable authority fails closed. Define idle and absolute expiry by risk, session inventory, logout and global revocation. Employee switching locks prior session and isolates cached data; WebSocket subscriptions and queued work revalidate revocation. Offline grants are separate, bounded contracts defined in 006.3.
+
+## SEC-04 — Granular authorization and Access Studio
+
+Deny by default. Evaluate authenticated subject, active assignment, tenant/legal entity/facility scope, entitlement, canonical action, field policy, resource state, conditions and independent approval. Explicit denial and mandatory restrictions prevail; missing mapping denies. Page visibility is not execution authority. Separate view, edit, approve, execute, print, export, share and eligible draft deletion; sensitive fields separately mask or omit before serialization, including search/filter/count and derived exports. FOH/BOH positions and temporary delegation cannot exceed delegator authority or expiry. Effective-access preview shows reason and scope without leaking protected data; role changes versioned and audited. Revalidate on facility switch, job execution and transaction commit where relevant; use policy version fencing to avoid stale decisions. No permission inferred from matching labels; exact registry mapping remains open.
+
+## SEC-05 — Tenant and legal entity isolation
+
+Apply DB-03 and API-02: verified context, composite tenant foreign keys, legal ownership constraints, transaction-local RLS context, non-owner runtime roles without BYPASSRLS and separate migration identities. Never trust caller-supplied tenant headers alone. Scope cache, object storage, search, analytics, queues, exports, WebSocket and backups; test pooled connection reuse and missing context. Platform support access is explicit, purpose-bound, time-limited and audited, not implicit ownership. Trial/demo/test/live and MAWRID environments isolated. Cross-entity transfers use authorized paired records, not unrestricted cross-tenant joins. Enterprise dedicated storage does not remove application authorization requirements.
+
+## SEC-06 — Privileged access and independent approvals
+
+Separate platform operations, tenant ownership, finance, security and recovery duties. No self-approval for designated high-risk actions. Approval binds actor, independent approver, action, resource/version, amount, scope, expiry and purpose; consume atomically where applicable. Privileged access is just-in-time, scoped, step-up authenticated and reviewed; no standing broad support access. Emergency access requires narrowly defined purpose, short expiry, alerting, independent review and immutable evidence; never bypass tenant or financial invariants. Protect role escalation, payout destination changes, bulk export, payroll release, refund overrides, key rotation and restore. Revocation invalidates outstanding approvals and sessions where relevant.
+
+## SEC-07 — Application and API security
+
+Follow API-01–12: typed allowlisted DTOs, bounded size/depth/count, parameterized SQL, output encoding, CSP, CSRF, exact CORS, safe errors and rate limits. Prevent mass assignment, IDOR, injection, path traversal, SSRF and unsafe deserialization. Validate outbound destinations and redirects; isolate untrusted file processing, quarantine, scan and enforce content limits including decompression. No arbitrary tenant code in templates. Separate public endpoints with explicit allowlist; authorize every resource and field. Enforce idempotency, expected versions, timeouts, concurrency budgets and abuse detection. Webhooks verify raw-body signature, timestamp and replay identity. Security controls apply equally to jobs, integrations and internal commands.
+
+## SEC-08 — Database security and encryption
+
+Use TLS and encrypted storage/backups, least-privilege database roles and restricted network paths. Apply DB-03 composite constraints and RLS defense in depth; no client database access. Classify fields, selectively encrypt high-risk data with authenticated encryption and scoped keys; never log plaintext secrets. Protect migration and backup identities separately; review SQL, test expand/backfill/validate/contract and independently restore. Restrict posted journal changes to approved reversal paths. Audit privileged database access and schema changes; no production data in development without approved sanitization. Reporting replicas cannot authorize mutations or settle balances.
+
+## SEC-09 — Secrets and cryptographic key management
+
+Separate IdentityCredentialReference and ConnectorCredentialReference per DB-10; secrets reside in controlled vault or approved OS keystore, not source, logs, prompts or ordinary API responses. Use managed KMS/envelope encryption where available, authenticated encryption and cryptographically secure randomness; no custom cryptographic primitives. Separate keys by purpose/environment and tenant scope where required; track versions, rotation, revocation, access and recovery. Key rotation preserves authorized decryption of retained data; compromise triggers containment and re-encryption as appropriate. CI uses short-lived scoped credentials; secret scanning and incident rotation mandatory. Device signing and offline key lifecycle are specified in OFFLINE_ARCHITECTURE.md (006.3).
+
+## SEC-10 — Financial integrity and fraud prevention
+
+Enforce DB-05/06 and API-05: exact decimal money, authoritative prices, separate order/payment/fulfillment/accounting states, immutable posted balanced journals, scoped idempotency and permanent source uniqueness. Provider timeout is unknown outcome, reconcile before retry; no PAN/CVV storage. Lock or serialize competing refunds, stock reservations, gift card and loyalty redemption. Separate cash drawer operations, discounts, voids, refunds, payout changes and end-of-day authority; apply amount limits, independent approvals and anomaly review. Preserve original transaction evidence and correction links. Fraud signals may trigger review, never silently change financial records. Core fraud controls operate without AI.
+
+## SEC-11 — Infrastructure and network protection
+
+Separate production, staging, test, demo and development networks, identities and storage; ATOMS ports and credentials distinct from MAWRID. Default-deny inbound rules, private database and worker endpoints, TLS, controlled egress and hardened hosts. Use reverse proxy and rate limiting; trust forwarded headers only from explicitly configured trusted proxies. Protect administrative interfaces with scoped access and MFA. Patch OS/runtime, monitor resource exhaustion, isolate workloads and restrict container privileges where used. Maintain deployment inventory, configuration drift checks and regional residency routing. Local development is not production hardening evidence.
+
+## SEC-12 — Software supply chain security
+
+Private repository, protected main branch, reviewed changes, least-privilege CI and separation of release approval. Pin dependencies and lockfiles, verify provenance where available, generate SBOM, scan dependencies, secrets, source and build artifacts. Review install scripts and avoid untrusted packages; no automatic force upgrades that break controls. Build reproducibly where feasible, sign release artifacts and verify signatures before deployment. Track vulnerability severity, exploitability, remediation owner and deadline; critical exploitable findings block release. Isolate CI runners and test credentials; no production secrets in pull request jobs. Preserve recovery checkpoints and rollback compatibility.
+
+## SEC-13 — Privacy and regulatory controls
+
+Maintain data inventory, purpose, classification, lawful basis where applicable, consent, retention, residency and processor records. Minimize collection and access; protect customer, employee, payroll, health-related and payment data according to applicable jurisdiction. Authorized access/export/correction/deletion workflows verify identity and legal holds; backups and restores reapply privacy restrictions. No unrestricted cross-tenant analytics or AI training on business data. Validate regulated industry requirements and professional qualifications independently; fail closed for mandatory missing validation. Country-specific legal and PCI scope assessment remains required; no compliance certification claimed.
+
+## SEC-14 — Audit and security monitoring
+
+Record actor, device, tenant, action, resource, policy version, decision, correlation ID, timestamp and outcome with minimal sensitive payload. Append-only restricted audit storage, integrity checks, separate retention and alert on tampering or missing evidence. Never log passwords, tokens, raw card data or unnecessary personal information. Monitor failed authentication, privilege changes, cross-scope denials, abnormal exports, payment anomalies, queue age and recovery failures. Scope dashboards and incident evidence; use deterministic alerts even with AI disabled. Define escalation owner, severity and response playbook; numerical alert thresholds and SLOs deferred to 008.
+
+## SEC-15 — Incident response and disaster recovery
+
+Maintain playbooks for account takeover, tenant exposure, stolen device, credential compromise, ransomware, payment fraud and compromised release. Identify, contain, preserve evidence, eradicate, recover and review; revoke sessions/keys, isolate affected workloads and stop unsafe operations without silently discarding unsynced work. Notify authorized stakeholders and meet applicable legal reporting duties after jurisdiction review. Backups encrypted, access-separated and protected against unauthorized deletion; independently rehearse restore and reconcile ledger, inventory, payments, events and privacy restrictions. Prefer forward repair when rollback loses committed effects. RPO/RTO targets and measured evidence deferred to 008.
+
+## SEC-16 — Security acceptance and release gates
+
+Require threat model, reviewed policy mapping, secure configuration, automated positive/negative tests, dependency and secret scans, independent review of high-risk controls and recovery evidence before release. Proposed evidence categories SEC-AC-01–16 correspond to these sections: threat review; identity/recovery; session replay/revocation; action/field policy; tenant isolation; approval/privilege; API abuse; database constraints/RLS; key lifecycle; financial concurrency; infrastructure isolation; supply chain; privacy; audit integrity; incident/restore; release evidence. Test cross-channel parity, AI-disabled operation and offline restrictions. Use OWASP ASVS and relevant NIST guidance as design references, not certification. Exact control IDs, jurisdiction requirements, numerical thresholds, test fixtures and evidence mapping remain pending. Critical unresolved security or financial integrity defects block release; no plan or administrator can waive mandatory controls. ATOMS-006.2 and 006.3 detail AI and offline; 007 integrations; 008 governance gate reconciliation and measurable acceptance. All CP004-OBL-01–04 remain open. No runtime controls, infrastructure, credentials or tests executed by this documentation assignment.
+
+## Approved refinements — ATOMS-006.FINAL
+
+- SEC-REF-01 — Adaptive authentication: Evaluate device, session and account risk using deterministic signals; require step-up or deny; never weaken baseline MFA.
+- SEC-REF-02 — Trusted device quarantine: Inventory trust state and enrollment epoch; restrict compromised devices and preserve pending evidence via recovery-only access.
+- SEC-REF-03 — Security operations dashboard: Scope incident, alert and control health views; separate investigation, export and containment permissions.
+- SEC-REF-04 — Suspicious access detection: Detect abnormal privilege changes, access and exports with deterministic rules; review false positives and record decisions.
+- SEC-REF-05 — Scoped containment: Restrict platform, tenant, facility or device actions using versioned policy; preserve audit and reconciliation paths; disconnected grants remain bounded.
+- SEC-REF-06 — Data loss prevention: Classify exports, enforce field projection and destination policies, independent approval for sensitive bulk disclosure; log minimal evidence.
+- SEC-REF-07 — Tamper-evident audit: Protect integrity anchors independently of audit writers; verify chains and alert on gaps; do not claim absolute immutability.
+- SEC-REF-08 — Vulnerability management: Inventory assets and dependencies, prioritize exploitability, assign remediation and regression evidence; block critical unresolved risks.
+- SEC-REF-09 — Enterprise identity: Support approved SAML/OIDC and SCIM with verified issuer, audience, tenant binding and lifecycle; provisioning never grants unrestricted roles; retain controlled recovery.
+- SEC-REF-10 — Access reviews: Periodically review assignments, service identities and orphan accounts; revoke stale access and document independent review.
+- SEC-REF-11 — Ransomware-resistant recovery: Use access-separated immutable retention where supported, isolated restore environments and verified reconciliation; test key recovery.
+- SEC-REF-12 — Policy versioning: Preview affected actors, resources and workflows; approve expansion independently, fence activation and preserve mandatory restrictions during rollback.
+
+## Shared architecture contracts — ATOMS-006.FINAL
+
+Mandatory security restrictions prevail over AI entitlement and offline eligibility. All channels use canonical action, field and resource policies; missing mapping denies. Current policy and historical offline grant evidence are distinct; revoked events enter restricted reconciliation rather than silent deletion. AI gateway and device enrollment epochs fence new work; disconnected revocation and already-dispatched provider calls have bounded but nonzero exposure. Neither AI nor edge services may directly write authoritative domain records. Preserve exact monetary values, scoped idempotency, immutable source evidence and independent approvals; reconcile uncertain external effects before retry. Recovery-only access cannot grant new business operations. Audit, privacy, key lifecycle and tenant isolation apply to derived artifacts, local queues and backups. Deterministic security and eligible core operations remain independent of AI.
+
+Acceptance boundary: 48 existing evidence categories are proposed, not executed. Cross-channel policy mapping, jurisdiction/provider/hardware validation, numerical limits, containment latency, recovery targets and semantic dependency verification remain pending. ATOMS-007 extends connector contracts; ATOMS-008 reconciles governance gates and measurable acceptance. CP004-OBL-01–04 remain open. No runtime implementation or certification is implied.

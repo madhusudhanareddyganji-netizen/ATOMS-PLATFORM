@@ -172,3 +172,7 @@ ATOMS-004 documentation accepted: 18 component families, 21 industry templates, 
 ## ATOMS-CP-007 — Universal architecture checkpoint
 
 ATOMS-005 documentation accepted: 24 logical database domains, 24 representative API domain groups, DB-REF-01–12 and API-REF-01–12. Separate identity and connector credential ownership; align caller-scoped idempotency and permanent financial source uniqueness. Preserve mandatory security and existing registry identifiers. Physical schemas, executable OpenAPI, complete semantic mappings and runtime tests remain pending. CP004-OBL-01–04 remain open. Next: ATOMS-006 security, AI and offline architecture after verified synchronization. Commit and remote evidence are recorded in the execution report.
+
+## ATOMS-CP-008 — Security, AI and offline architecture checkpoint
+
+ATOMS-006 documentation accepted: 48 architecture domains, 36 approved refinements and 48 proposed acceptance categories. Preserve mandatory security, optional AI, bounded offline grants, durable transaction evidence and shared authorization/domain contracts. Three historical wording clarifications approved. No runtime implementation or certification; CP004-OBL-01–04 remain open. Next: ATOMS-007 universal integration standards after verified synchronization. Commit and remote evidence are recorded in the execution report.
