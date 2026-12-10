@@ -9,7 +9,7 @@
     "pnpm": "10.34.9"
   },
   "scripts": {
-    "test": "node --test tests/foundation.test.ts tests/contracts.test.ts tests/routing.test.ts tests/identity.test.ts",
+    "test": "node --test tests/foundation.test.ts tests/contracts.test.ts tests/routing.test.ts tests/identity.test.ts tests/authentication.test.ts tests/authentication-service.test.ts",
     "dev:api": "node apps/api/src/main.ts",
     "dev:super-admin": "node apps/super-admin/src/main.ts",
     "dev:business-web": "node apps/business-web/src/main.ts",

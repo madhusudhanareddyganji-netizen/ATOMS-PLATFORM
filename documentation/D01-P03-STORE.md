@@ -1,0 +1,2 @@
+# Dormant persistent identity adapter
+Business-only adapter, parameterized SQL, serializable transactions, current account and credential checks, tenant-bound sessions, database time, revocation. Platform login remains blocked. No role grants or HTTP routes. SQL migration 0003 and storage assertions must run on disposable PostgreSQL before activation. Prisma synchronization, restricted role policies, identifier provisioning, credential revocation/version fencing, integration tests and browser/API integration remain pending. No production readiness claim.

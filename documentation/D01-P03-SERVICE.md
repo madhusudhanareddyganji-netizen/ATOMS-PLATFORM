@@ -1,0 +1,2 @@
+# Dormant authentication service boundary
+Implements session eligibility, expiry, policy version checks and orchestration. Store and shared throttle interfaces only; no database adapter, migration, HTTP route, or production login. Platform login blocked pending MFA. Adapter must implement atomic current-state checks, identifier normalization, persistent throttling and tenant-bound session storage before activation.

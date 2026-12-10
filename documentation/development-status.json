@@ -1,5 +1,5 @@
 {
-  "stage": "D01.2",
-  "detail": "Dormant identity storage source installed; no live migration or authentication enabled. Acceptance pending.",
-  "milestone": "CP-011 passed | D01.2 source verification pending"
+  "stage": "D01.3",
+  "detail": "Dormant persistent identity adapter installed; activation and integration pending.",
+  "milestone": "CP-012 passed | D01.3 store local verification required"
 }
