@@ -1,0 +1,38 @@
+{
+  "name": "atoms-platform",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": "24.21.0",
+    "pnpm": "10.34.9"
+  },
+  "scripts": {
+    "test": "node --test tests/foundation.test.ts tests/contracts.test.ts tests/routing.test.ts",
+    "dev:api": "node apps/api/src/main.ts",
+    "dev:super-admin": "node apps/super-admin/src/main.ts",
+    "dev:business-web": "node apps/business-web/src/main.ts",
+    "dev:employee-web": "node apps/employee-web/src/main.ts",
+    "dev:public-web": "node apps/public-web/src/main.ts",
+    "dev:pos-desktop": "node apps/pos-desktop/src/main.ts",
+    "dev:all": "node scripts/dev-all.mjs",
+    "dev:studio": "node --watch apps/development-studio/src/main.ts",
+    "dev": "node scripts/dev-all.mjs",
+    "build": "tsc --noEmit",
+    "prisma:validate": "prisma validate --schema database/prisma/schema.prisma",
+    "prisma:generate": "prisma generate --schema database/prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "@prisma/client": "6.19.3",
+    "pg": "8"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.6",
+    "prisma": "6.19.3",
+    "typescript": "5.9.3"
+  }
+}

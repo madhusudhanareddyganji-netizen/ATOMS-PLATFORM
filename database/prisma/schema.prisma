@@ -1,0 +1,26 @@
+// Candidate Prisma 6 schema; SQL migration is authoritative for RLS and grants.
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+datasource db {
+  provider = "postgresql"
+  url = env("ATOMS_DATABASE_URL")
+  schemas = ["atoms"]
+}
+model Tenant {
+  id String @id @db.Uuid
+  name String
+  facilities Facility[]
+  @@map("tenant")
+  @@schema("atoms")
+}
+model Facility {
+  tenantId String @map("tenant_id") @db.Uuid
+  id String @db.Uuid
+  name String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  @@id([tenantId,id])
+  @@map("facility")
+  @@schema("atoms")
+}

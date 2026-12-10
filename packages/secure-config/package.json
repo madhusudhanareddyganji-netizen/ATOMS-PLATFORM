@@ -1,0 +1,6 @@
+{
+  "name": "@atoms/secure-config",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts"
+}

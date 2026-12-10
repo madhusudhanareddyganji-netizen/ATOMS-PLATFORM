@@ -245,3 +245,7 @@ db-backups/
 tmp/
 *.tmp
 *.temp
+.neon
+
+# Superseded local administrative activation utility
+/scripts/db-activate.mjs
