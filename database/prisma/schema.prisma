@@ -12,6 +12,7 @@ model Tenant {
   id String @id @db.Uuid
   name String
   facilities Facility[]
+  memberships IdentityMembership[]
   @@map("tenant")
   @@schema("atoms")
 }
@@ -22,5 +23,54 @@ model Facility {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   @@id([tenantId,id])
   @@map("facility")
+  @@schema("atoms")
+}
+
+model Principal {
+  id String @id @db.Uuid
+  kind String
+  state String
+  securityVersion Int @default(1) @map("security_version")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  memberships IdentityMembership[]
+  credentials IdentityCredential[]
+  sessions IdentitySession[]
+  @@unique([id,kind])
+  @@map("principal")
+  @@schema("atoms")
+}
+model IdentityMembership {
+  tenantId String @map("tenant_id") @db.Uuid
+  principalId String @map("principal_id") @db.Uuid
+  principalKind String @default("business") @map("principal_kind")
+  state String
+  policyVersion Int @default(1) @map("policy_version")
+  tenant Tenant @relation(fields:[tenantId], references:[id], onDelete:NoAction,onUpdate:NoAction)
+  principal Principal @relation(fields:[principalId,principalKind],references:[id,kind],onDelete:NoAction,onUpdate:NoAction)
+  @@id([tenantId,principalId])
+  @@map("identity_membership")
+  @@schema("atoms")
+}
+model IdentityCredential {
+  id String @id @db.Uuid
+  principalId String @map("principal_id") @db.Uuid
+  passwordHash String @map("password_hash")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  principal Principal @relation(fields:[principalId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+  @@map("identity_credential")
+  @@schema("atoms")
+}
+model IdentitySession {
+  id String @id @db.Uuid
+  principalId String @map("principal_id") @db.Uuid
+  tokenDigest Bytes @unique @map("token_digest")
+  securityVersion Int @map("security_version")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+  principal Principal @relation(fields:[principalId],references:[id],onDelete:NoAction,onUpdate:NoAction)
+  @@index([principalId])
+  @@map("identity_session")
   @@schema("atoms")
 }

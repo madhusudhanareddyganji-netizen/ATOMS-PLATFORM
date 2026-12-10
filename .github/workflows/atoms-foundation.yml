@@ -35,6 +35,8 @@ jobs:
       - run: |
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/0001_foundation.sql
           psql -X -v ON_ERROR_STOP=1 -f database/tests/isolation.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/migrations/0002_identity.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/tests/identity.sql
         env:
           PGHOST: 127.0.0.1
           PGPORT: 5432
