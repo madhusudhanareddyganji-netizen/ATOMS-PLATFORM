@@ -1,5 +1,5 @@
 {
   "stage": "D01.3",
-  "detail": "Dormant persistent identity adapter installed; activation and integration pending.",
-  "milestone": "CP-012 passed | D01.3 store local verification required"
+  "detail": "CP-013 hosted CI passed; Prisma storage synchronization installed. Runtime authorization and API activation pending.",
+  "milestone": "CP-013 passed | Prisma local verification required"
 }

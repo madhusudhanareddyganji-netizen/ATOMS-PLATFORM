@@ -11,6 +11,7 @@ datasource db {
 model Tenant {
   id String @id @db.Uuid
   name String
+  identityEnabled Boolean @default(false) @map("identity_enabled")
   facilities Facility[]
   memberships IdentityMembership[]
   @@map("tenant")
@@ -47,6 +48,8 @@ model IdentityMembership {
   policyVersion Int @default(1) @map("policy_version")
   tenant Tenant @relation(fields:[tenantId], references:[id], onDelete:NoAction,onUpdate:NoAction)
   principal Principal @relation(fields:[principalId,principalKind],references:[id,kind],onDelete:NoAction,onUpdate:NoAction)
+  identifiers IdentityIdentifier[]
+  sessions IdentitySession[]
   @@id([tenantId,principalId])
   @@map("identity_membership")
   @@schema("atoms")
@@ -64,6 +67,10 @@ model IdentityCredential {
 model IdentitySession {
   id String @id @db.Uuid
   principalId String @map("principal_id") @db.Uuid
+  tenantId String @map("tenant_id") @db.Uuid
+  policyVersion Int @map("policy_version")
+  lastSeen DateTime @default(now()) @map("last_seen") @db.Timestamptz(6)
+  membership IdentityMembership @relation(fields:[tenantId,principalId],references:[tenantId,principalId],onDelete:NoAction,onUpdate:NoAction)
   tokenDigest Bytes @unique @map("token_digest")
   securityVersion Int @map("security_version")
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -72,5 +79,22 @@ model IdentitySession {
   principal Principal @relation(fields:[principalId],references:[id],onDelete:NoAction,onUpdate:NoAction)
   @@index([principalId])
   @@map("identity_session")
+  @@schema("atoms")
+}
+
+model IdentityIdentifier {
+  tenantId String @map("tenant_id") @db.Uuid
+  principalId String @map("principal_id") @db.Uuid
+  identifier String
+  membership IdentityMembership @relation(fields:[tenantId,principalId],references:[tenantId,principalId],onDelete:NoAction,onUpdate:NoAction)
+  @@id([tenantId,identifier])
+  @@map("identity_identifier")
+  @@schema("atoms")
+}
+model IdentityThrottle {
+  bucket Bytes @id
+  windowStart DateTime @map("window_start") @db.Timestamptz(6)
+  attempts Int
+  @@map("identity_throttle")
   @@schema("atoms")
 }
