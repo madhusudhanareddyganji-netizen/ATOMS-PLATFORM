@@ -39,6 +39,8 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f database/tests/identity.sql
           psql -X -v ON_ERROR_STOP=1 -f database/migrations/0003_authentication_storage.sql
           psql -X -v ON_ERROR_STOP=1 -f database/tests/authentication-storage.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/migrations/0004_authentication_runtime.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/tests/authentication-runtime.sql
         env:
           PGHOST: 127.0.0.1
           PGPORT: 5432
